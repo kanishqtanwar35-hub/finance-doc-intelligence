@@ -43,6 +43,10 @@ def test_secret_scanner_blocks_keys_and_env_files(tmp_path):
 
 
 def test_this_repository_has_no_secrets():
-    files = [str(p) for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts and "data" not in p.parts
-             and "__pycache__" not in p.parts and p.suffix in {".py", ".md", ".toml", ".yml", ".json", ".sh", ".example", ""}]
+    listed = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if listed:  # the files git tracks: exactly what would be pushed
+        files = [str(ROOT / f) for f in listed]
+    else:       # not a git checkout: walk the tree, skipping environments and generated data
+        skip = {".git", ".venv", "venv", "data", "__pycache__", "node_modules"}
+        files = [str(p) for p in ROOT.rglob("*") if p.is_file() and not skip & set(p.relative_to(ROOT).parts)]
     assert scan(files) == []
