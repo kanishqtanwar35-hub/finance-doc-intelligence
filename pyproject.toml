@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-doc-intelligence"
+version = "0.1.0"
+description = "Classify, extract and validate invoices, quotations, purchase orders and credit notes"
+requires-python = ">=3.10"
+dependencies = ["pdfplumber>=0.10", "pydantic>=2", "openpyxl>=3.1", "Pillow>=9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "reportlab>=4", "numpy>=1.24"]
+app = ["streamlit>=1.50", "pandas>=2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fdi = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

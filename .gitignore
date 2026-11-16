@@ -1,0 +1,22 @@
+# generated corpus and caches (rebuild with: python synth/generate.py)
+data/
+*.pkl
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# local settings and secrets: never commit these
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets*.json
+learned_aliases.local.json
+# outputs
+out/
+*.xlsx
+!docs/*.xlsx
+.DS_Store
+.venv/
+learned_aliases.json
+verified/
