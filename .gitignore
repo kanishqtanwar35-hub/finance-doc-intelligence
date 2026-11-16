@@ -1,5 +1,5 @@
 # generated corpus and caches (rebuild with: python synth/generate.py)
-data/
+/data/
 *.pkl
 __pycache__/
 *.egg-info/

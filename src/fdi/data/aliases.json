@@ -1,0 +1,187 @@
+{
+  "title": {
+    "invoice": [
+      "tax invoice",
+      "invoice",
+      "retail invoice"
+    ],
+    "quotation": [
+      "quotation",
+      "estimate",
+      "quote"
+    ],
+    "purchase_order": [
+      "purchase order"
+    ],
+    "credit_note": [
+      "credit note"
+    ]
+  },
+  "cue": {
+    "invoice": [
+      "payment due"
+    ],
+    "quotation": [
+      "quotation is valid",
+      "valid for",
+      "valid until"
+    ],
+    "purchase_order": [
+      "please supply",
+      "delivery schedule"
+    ],
+    "credit_note": [
+      "credit issued",
+      "goods returned"
+    ]
+  },
+  "doc_number": {
+    "invoice": [
+      "invoice no",
+      "invoice number",
+      "invoice #",
+      "bill no",
+      "inv no"
+    ],
+    "quotation": [
+      "quotation no",
+      "quotation number",
+      "quotation #",
+      "quote no",
+      "quote number",
+      "estimate no"
+    ],
+    "purchase_order": [
+      "po no",
+      "po number",
+      "purchase order no",
+      "order no",
+      "po #"
+    ],
+    "credit_note": [
+      "credit note no",
+      "credit note number",
+      "credit note #",
+      "cn no"
+    ]
+  },
+  "doc_date": [
+    "date",
+    "invoice date",
+    "dated",
+    "date of issue",
+    "quotation date",
+    "po date",
+    "order date",
+    "bill date"
+  ],
+  "reference": [
+    "reference",
+    "reference no",
+    "ref no",
+    "ref"
+  ],
+  "buyer": [
+    "bill to",
+    "billed to",
+    "buyer",
+    "customer",
+    "customer details",
+    "to",
+    "ship to"
+  ],
+  "seller": [
+    "from",
+    "sold by",
+    "supplier",
+    "vendor",
+    "seller"
+  ],
+  "subtotal": [
+    "subtotal",
+    "sub total",
+    "taxable value",
+    "taxable amount",
+    "total before tax"
+  ],
+  "total": [
+    "grand total",
+    "total",
+    "total amount",
+    "invoice total",
+    "net payable",
+    "amount payable",
+    "amount due"
+  ],
+  "cgst": [
+    "cgst",
+    "central tax"
+  ],
+  "sgst": [
+    "sgst",
+    "state tax",
+    "utgst"
+  ],
+  "igst": [
+    "igst",
+    "integrated tax"
+  ],
+  "round_off": [
+    "round off",
+    "rounding",
+    "rounded off"
+  ],
+  "ignore": [
+    "total tax",
+    "total gst",
+    "tax amount",
+    "amount in words",
+    "total in words"
+  ],
+  "col": {
+    "sno": [
+      "sr",
+      "sr no",
+      "s no",
+      "sl no",
+      "no",
+      "#"
+    ],
+    "description": [
+      "description",
+      "particulars",
+      "item",
+      "item description",
+      "description of goods",
+      "description of services"
+    ],
+    "hsn": [
+      "hsn",
+      "hsn/sac",
+      "hsn code",
+      "sac",
+      "sac code"
+    ],
+    "qty": [
+      "qty",
+      "quantity"
+    ],
+    "rate": [
+      "rate",
+      "unit price",
+      "price"
+    ],
+    "amount": [
+      "amount",
+      "total",
+      "line total",
+      "taxable value"
+    ],
+    "gst_rate": [
+      "gst %",
+      "gst",
+      "tax %",
+      "gst rate"
+    ]
+  }
+}
