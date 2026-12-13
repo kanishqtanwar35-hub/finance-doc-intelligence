@@ -1,0 +1,550 @@
+{
+ "several_faults": {
+  "generated": "2026-12-14",
+  "exact_lookup": {
+   "in_both": 744,
+   "found": 388
+  },
+  "with_bills": {
+   "documents": 900,
+   "joined_correctly": 888,
+   "status_correct": 888,
+   "fully_correct": 888,
+   "not_joined_but_pointed_out": 12,
+   "wrongly_reported_as_matched": 0,
+   "by_scenario": {
+    "bill_not_in_folder": {
+     "correct": 48,
+     "n": 48
+    },
+    "booked_twice": {
+     "correct": 14,
+     "n": 14
+    },
+    "books_amount_wrong": {
+     "correct": 36,
+     "n": 36
+    },
+    "books_gstin_typo": {
+     "correct": 24,
+     "n": 30
+    },
+    "books_number_typo": {
+     "correct": 35,
+     "n": 41
+    },
+    "books_tax_head_wrong": {
+     "correct": 28,
+     "n": 28
+    },
+    "clean": {
+     "correct": 378,
+     "n": 378
+    },
+    "credit_not_available": {
+     "correct": 12,
+     "n": 12
+    },
+    "not_booked": {
+     "correct": 53,
+     "n": 53
+    },
+    "not_in_2b": {
+     "correct": 65,
+     "n": 65
+    },
+    "number_rewritten_in_books": {
+     "correct": 98,
+     "n": 98
+    },
+    "only_in_2b": {
+     "correct": 18,
+     "n": 18
+    },
+    "only_in_books": {
+     "correct": 20,
+     "n": 20
+    },
+    "supplier_amount_wrong": {
+     "correct": 23,
+     "n": 23
+    },
+    "supplier_number_typo": {
+     "correct": 36,
+     "n": 36
+    }
+   },
+   "errors": [
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Books"
+     ],
+     "got": "joined wrongly"
+    }
+   ],
+   "seconds": 46.699999999999996,
+   "tally_vouchers": 49,
+   "tally_held_back": 16,
+   "tally_vouchers_already_booked": 0
+  },
+  "without_bills": {
+   "documents": 900,
+   "joined_correctly": 883,
+   "status_correct": 883,
+   "fully_correct": 883,
+   "not_joined_but_pointed_out": 17,
+   "wrongly_reported_as_matched": 0,
+   "by_scenario": {
+    "bill_not_in_folder": {
+     "correct": 48,
+     "n": 48
+    },
+    "booked_twice": {
+     "correct": 14,
+     "n": 14
+    },
+    "books_amount_wrong": {
+     "correct": 36,
+     "n": 36
+    },
+    "books_gstin_typo": {
+     "correct": 24,
+     "n": 30
+    },
+    "books_number_typo": {
+     "correct": 35,
+     "n": 41
+    },
+    "books_tax_head_wrong": {
+     "correct": 28,
+     "n": 28
+    },
+    "clean": {
+     "correct": 378,
+     "n": 378
+    },
+    "credit_not_available": {
+     "correct": 12,
+     "n": 12
+    },
+    "not_booked": {
+     "correct": 53,
+     "n": 53
+    },
+    "not_in_2b": {
+     "correct": 65,
+     "n": 65
+    },
+    "number_rewritten_in_books": {
+     "correct": 98,
+     "n": 98
+    },
+    "only_in_2b": {
+     "correct": 18,
+     "n": 18
+    },
+    "only_in_books": {
+     "correct": 20,
+     "n": 20
+    },
+    "supplier_amount_wrong": {
+     "correct": 23,
+     "n": 23
+    },
+    "supplier_number_typo": {
+     "correct": 31,
+     "n": 36
+    }
+   },
+   "errors": [
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "supplier_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "supplier_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "supplier_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "supplier_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "supplier_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_number_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    },
+    {
+     "scenario": "books_gstin_typo",
+     "expected": [
+      "Details differ",
+      "Check"
+     ],
+     "got": "joined wrongly"
+    }
+   ],
+   "seconds": 0.8,
+   "tally_vouchers": 0,
+   "tally_held_back": 0,
+   "tally_vouchers_already_booked": 0
+  }
+ },
+ "one_fault": {
+  "generated": "2026-12-14",
+  "exact_lookup": {
+   "in_both": 758,
+   "found": 577
+  },
+  "with_bills": {
+   "documents": 900,
+   "joined_correctly": 900,
+   "status_correct": 900,
+   "fully_correct": 900,
+   "not_joined_but_pointed_out": 0,
+   "wrongly_reported_as_matched": 0,
+   "by_scenario": {
+    "bill_not_in_folder": {
+     "correct": 59,
+     "n": 59
+    },
+    "booked_twice": {
+     "correct": 26,
+     "n": 26
+    },
+    "books_amount_wrong": {
+     "correct": 36,
+     "n": 36
+    },
+    "books_gstin_typo": {
+     "correct": 27,
+     "n": 27
+    },
+    "books_number_typo": {
+     "correct": 37,
+     "n": 37
+    },
+    "books_tax_head_wrong": {
+     "correct": 21,
+     "n": 21
+    },
+    "clean": {
+     "correct": 366,
+     "n": 366
+    },
+    "credit_not_available": {
+     "correct": 4,
+     "n": 4
+    },
+    "not_booked": {
+     "correct": 60,
+     "n": 60
+    },
+    "not_in_2b": {
+     "correct": 51,
+     "n": 51
+    },
+    "number_rewritten_in_books": {
+     "correct": 126,
+     "n": 126
+    },
+    "only_in_2b": {
+     "correct": 15,
+     "n": 15
+    },
+    "only_in_books": {
+     "correct": 16,
+     "n": 16
+    },
+    "supplier_amount_wrong": {
+     "correct": 33,
+     "n": 33
+    },
+    "supplier_number_typo": {
+     "correct": 23,
+     "n": 23
+    }
+   },
+   "errors": [],
+   "seconds": 42.3,
+   "tally_vouchers": 55,
+   "tally_held_back": 5,
+   "tally_vouchers_already_booked": 0
+  },
+  "without_bills": {
+   "documents": 900,
+   "joined_correctly": 900,
+   "status_correct": 900,
+   "fully_correct": 900,
+   "not_joined_but_pointed_out": 0,
+   "wrongly_reported_as_matched": 0,
+   "by_scenario": {
+    "bill_not_in_folder": {
+     "correct": 59,
+     "n": 59
+    },
+    "booked_twice": {
+     "correct": 26,
+     "n": 26
+    },
+    "books_amount_wrong": {
+     "correct": 36,
+     "n": 36
+    },
+    "books_gstin_typo": {
+     "correct": 27,
+     "n": 27
+    },
+    "books_number_typo": {
+     "correct": 37,
+     "n": 37
+    },
+    "books_tax_head_wrong": {
+     "correct": 21,
+     "n": 21
+    },
+    "clean": {
+     "correct": 366,
+     "n": 366
+    },
+    "credit_not_available": {
+     "correct": 4,
+     "n": 4
+    },
+    "not_booked": {
+     "correct": 60,
+     "n": 60
+    },
+    "not_in_2b": {
+     "correct": 51,
+     "n": 51
+    },
+    "number_rewritten_in_books": {
+     "correct": 126,
+     "n": 126
+    },
+    "only_in_2b": {
+     "correct": 15,
+     "n": 15
+    },
+    "only_in_books": {
+     "correct": 16,
+     "n": 16
+    },
+    "supplier_amount_wrong": {
+     "correct": 33,
+     "n": 33
+    },
+    "supplier_number_typo": {
+     "correct": 23,
+     "n": 23
+    }
+   },
+   "errors": [],
+   "seconds": 0.5,
+   "tally_vouchers": 0,
+   "tally_held_back": 0,
+   "tally_vouchers_already_booked": 0
+  }
+ }
+}

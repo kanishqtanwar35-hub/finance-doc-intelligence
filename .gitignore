@@ -15,6 +15,7 @@ learned_aliases.local.json
 # outputs
 out/
 *.xlsx
+*.xml
 !docs/*.xlsx
 .DS_Store
 .venv/
