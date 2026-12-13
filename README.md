@@ -12,6 +12,20 @@ number entered silently and an arithmetic error on the document that nobody noti
 follows from that: prefer a blank field that goes to review over a confident guess, and do every
 correctness check with plain arithmetic instead of a model.
 
+## For CA firms
+
+| Use it for | It gives you |
+|---|---|
+| Booking purchase bills | Header fields and line items in Excel |
+| Reviewing input tax credit | Invalid GSTINs, wrong tax amounts, IGST and CGST/SGST mix-ups |
+| Vouching | Every line, subtotal, tax and total recalculated, with exceptions listed |
+| Finding duplicate bills | The same seller and number appearing twice in a batch |
+| Checking invoices against quotations | Billed rates that differ from the quoted rate |
+
+It runs on your own computer and needs no API key. It does not reconcile with GSTR-2B or post to Tally, and it has
+been measured on synthetic documents only, so trial it on bills you have already booked.
+**[Read the CA firm guide](docs/ca-firm-guide.md)** for the month-end steps, what each flag means, and confidentiality.
+
 ## What it does
 
 ```mermaid
@@ -171,6 +185,7 @@ src/fdi/
 synth/          corpus generator and vendor profiles
 evals/          evaluation scripts and the measured results
 app/            review screen
+docs/           guide for CA firms
 tests/          36 tests, including end-to-end runs on a freshly generated corpus
 scripts/        secret scanner and pre-commit hook
 ```
