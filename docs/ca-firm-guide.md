@@ -6,6 +6,33 @@ on a client's documents, and what still needs a person.
 **In one line:** put a client's invoices, quotations, purchase orders and credit notes in a folder, and
 get back an Excel workbook with the fields keyed in and the documents that fail a check listed with the reason.
 
+## The problems it solves
+
+| Pain point in the office | What the tool does about it | How far it goes |
+|---|---|---|
+| Staff key in the same fields from hundreds of bills every month | Reads number, date, parties, GSTINs, line items, tax and total into Excel | You review and post; it does not post for you |
+| Every vendor calls the same thing by a different name | Learns a vendor's label from one correction and keeps it only if nothing else gets worse | Learns words, not entirely new page layouts |
+| A wrong total or tax amount gets booked because nobody re-added the bill | Recalculates every line, subtotal, tax and total | Covers every document, not a sample |
+| Credit is put at risk by a wrong GSTIN or the wrong type of tax | Tests the GSTIN check character and compares state codes | Does not check GSTR-2B or whether the registration is active |
+| The same bill arrives by email and on paper, and is paid twice | Flags the same seller and number within a run | Only compares documents in the same run |
+| A vendor bills more than they quoted | Compares each billed rate with the quotation | Needs both documents in the run |
+| Software guesses, and the mistake is found at year end | Leaves the field blank and sends it to review | You will see more blanks with new vendors, until it learns |
+| Client papers should not be uploaded to someone else's server | Runs on the office computer | See [Client confidentiality](#client-confidentiality) |
+
+### What that looks like
+
+The sample in this repository has 20 invented documents. The tool passes 13 and stops 7:
+
+| Document | What it reports |
+|---|---|
+| Invoice | 'Network Switch 24 Port Gigabit' billed at 7,514.00, quotation 2026-27/QT/145 says 6,660.00 |
+| Invoice | INV-2026-0139 from this seller already appears in this batch |
+| Invoice | Subtotal plus tax is 38,037.30, total shows 34,761.30 |
+| Four others | Subtotal plus tax does not equal the total |
+
+The reviewer opens seven documents knowing what to look for, instead of re-adding twenty.
+To see it yourself, follow [Try it without client data](#try-it-without-client-data).
+
 ## Where it fits
 
 | Work in the firm | What you give it | What you get | What you still do |

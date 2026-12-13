@@ -14,17 +14,19 @@ correctness check with plain arithmetic instead of a model.
 
 ## For CA firms
 
-| Use it for | It gives you |
+| Pain point | What this does |
 |---|---|
-| Booking purchase bills | Header fields and line items in Excel |
-| Reviewing input tax credit | Invalid GSTINs, wrong tax amounts, IGST and CGST/SGST mix-ups |
-| Vouching | Every line, subtotal, tax and total recalculated, with exceptions listed |
-| Finding duplicate bills | The same seller and number appearing twice in a batch |
-| Checking invoices against quotations | Billed rates that differ from the quoted rate |
+| Keying in hundreds of vendor bills each month | Reads header fields and line items into Excel |
+| Every vendor uses different labels | Learns a label from one correction |
+| Wrong totals or tax booked unnoticed | Recalculates every line, subtotal, tax and total |
+| Credit at risk from a bad GSTIN or the wrong tax type | Flags invalid GSTINs and IGST mixed up with CGST/SGST |
+| The same bill paid twice | Flags a repeated seller and number in a batch |
+| Vendors billing above their quotation | Compares billed rates with quoted rates |
+| Client papers leaving the office | Runs on your own computer, with no API key |
 
-It runs on your own computer and needs no API key. It does not reconcile with GSTR-2B or post to Tally, and it has
+It does not reconcile with GSTR-2B or post to Tally, and it has
 been measured on synthetic documents only, so trial it on bills you have already booked.
-**[Read the CA firm guide](docs/ca-firm-guide.md)** for the month-end steps, what each flag means, and confidentiality.
+**[Read the CA firm guide](docs/ca-firm-guide.md)** for a worked example, the month-end steps, what each flag means, and confidentiality.
 
 ## What it does
 
