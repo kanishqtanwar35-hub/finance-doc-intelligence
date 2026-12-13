@@ -22,11 +22,12 @@ correctness check with plain arithmetic instead of a model.
 | Credit at risk from a bad GSTIN or the wrong tax type | Flags invalid GSTINs and IGST mixed up with CGST/SGST |
 | The same bill paid twice | Flags a repeated seller and number in a batch |
 | Vendors billing above their quotation | Compares billed rates with quoted rates |
+| Matching GSTR-2B by hand, then working out who made the mistake | Compares the bill, the books and GSTR-2B, and names who has to act |
+| Typing checked bills into Tally | Writes a Tally import file for bills that are not booked yet |
 | Client papers leaving the office | Runs on your own computer, with no API key |
 
-It does not reconcile with GSTR-2B or post to Tally, and it has
-been measured on synthetic documents only, so trial it on bills you have already booked.
-**[Read the CA firm guide](docs/ca-firm-guide.md)** for a worked example, the month-end steps, what each flag means, and confidentiality.
+It has been measured on synthetic documents only, so trial it on a month you have already closed.
+**[Read the CA firm guide](docs/ca-firm-guide.md)** for worked examples, the month-end steps, what each flag means, and confidentiality.
 
 ## What it does
 
@@ -69,6 +70,40 @@ flowchart LR
    is proposed as a new alias and kept only if re-running extraction over every previously verified
    document gives a strictly better score. Learned vocabulary is a small JSON file a person can read,
    review or delete. Nothing is retrained.
+
+## Matching bills, books and GSTR-2B
+
+```bash
+python -m fdi reconcile --bills bills/ --books purchase_register.xlsx --gstr2b gstr2b.xlsx --excel result.xlsx --tally vouchers.xml
+```
+
+Comparing the purchase register with GSTR-2B shows a difference, but not whose mistake it is. This also reads the
+supplier's bill, so when two of the three agree it can say who has to act:
+
+| Bill | Books | GSTR-2B | Result |
+|---|---|---|---|
+| 1,000 | 100 | 1,000 | Correct the books |
+| 1,000 | 1,000 | 900 | Ask the supplier to amend the return |
+| 1,000 | none | 1,000 | Book it: goes into the Tally file |
+| 1,000 | 1,000 | none | Hold the credit and follow up |
+
+- **Numbers typed differently still match.** `INV/26-27/0102`, `inv26270102` and `102` are the same invoice when the
+  supplier, year and amounts agree.
+- **A guess is never reported as matched.** A near miss goes to a person, unless the third document settles it.
+- **The Tally file is conservative.** A bill goes in only if it passed every check and nothing in the books looks like it.
+  Everything else is held back with a reason.
+- **The workbook** has a summary, an action list, a ready message for each supplier, and the Tally entries.
+
+Measured on documents with planted problems, 900 in each set, using seeds that were not used while building it:
+
+| Test set | Fully correct with bills | Without bills | Exact lookup on GSTIN and number | Wrongly called matched | Bills sent to Tally that were already booked |
+|---|---|---|---|---|---|
+| One problem per document | 900 of 900 | 900 of 900 | 577 of 758 found | 0 | 0 |
+| Several problems per entry | 888 of 900 | 883 of 900 | 388 of 744 found | 0 | 0 |
+
+"Fully correct" means the right entries were joined, the result is right, and so is who has to act. Without bills, the right
+answer to "whose mistake is it" is usually "check", which is what the bill adds. All 12 misses with bills were left unjoined
+and marked with a pointer to the likely match. I wrote both the test data and the matcher, so treat these as an upper bound.
 
 ## Results
 
@@ -154,6 +189,12 @@ _Measured 2026-11-16 on a synthetic corpus of 632 documents (112 of them noisy s
 - Multi-page documents are stacked into one page model but are not part of the evaluation.
 - The optional LLM assist (`src/fdi/llm.py`) is not benchmarked. Every number above is the rule engine alone.
 
+- GSTR-2B files are read in the portal's Excel and JSON layouts, checked against published samples and not yet against a
+  client's own download. Imports, ISD and e-commerce entries are counted but not reconciled.
+- The Tally file follows Tally's published XML format. It has not been imported into a live TallyPrime yet, so import it
+  into a test company first. It creates accounting vouchers without stock items or GST rate details.
+- The three-way match was measured with digital PDFs only, not scans.
+
 ## Run it
 
 ```bash
@@ -166,6 +207,10 @@ python evals/render_results.py                       # refresh the tables above
 
 python -m fdi process data/test_core --excel out.xlsx
 streamlit run app/review_app.py
+
+python synth/recon.py --out data/recon               # one client's year of bills, books and GSTR-2B
+python evals/recon_eval.py --data data/recon
+streamlit run app/reconcile_app.py                   # month-end screen
 pytest -q
 ```
 
@@ -182,13 +227,17 @@ src/fdi/
   learn.py      correction -> alias proposal -> regression gate
   metrics.py    scoring against ground truth
   export.py     Excel workbook
+  ledger.py     purchase register and GSTR-2B readers
+  reconcile.py  three-way match and who has to act
+  tally.py      Tally import file
+  recon_export.py, workflow.py   reconciliation workbook, and the run from files to result
   llm.py        optional assist with spend caps (off by default)
   data/aliases.json   built-in label dictionary
-synth/          corpus generator and vendor profiles
+synth/          corpus and reconciliation generators, vendor profiles
 evals/          evaluation scripts and the measured results
-app/            review screen
+app/            review screen and month-end screen
 docs/           guide for CA firms
-tests/          36 tests, including end-to-end runs on a freshly generated corpus
+tests/          60 tests, including end-to-end runs on a freshly generated corpus
 scripts/        secret scanner and pre-commit hook
 ```
 
