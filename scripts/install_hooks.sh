@@ -4,9 +4,14 @@ set -e
 hook="$(git rev-parse --git-dir)/hooks/pre-commit"
 cat > "$hook" << 'HOOK'
 #!/bin/sh
-files=$(git diff --cached --name-only --diff-filter=ACM)
-[ -z "$files" ] && exit 0
-exec python3 scripts/check_secrets.py $files
+# On Windows, python3 is often a shortcut that only opens the Microsoft Store, so use the first one that runs.
+for py in python3 python "py -3"; do
+    if $py -c "" > /dev/null 2>&1; then
+        exec $py scripts/check_secrets.py --staged
+    fi
+done
+echo "Commit stopped: the secret check needs Python, and none was found." >&2
+exit 1
 HOOK
 chmod +x "$hook"
 echo "pre-commit secret check installed"

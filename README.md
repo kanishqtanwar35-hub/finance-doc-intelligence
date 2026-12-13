@@ -237,7 +237,7 @@ synth/          corpus and reconciliation generators, vendor profiles
 evals/          evaluation scripts and the measured results
 app/            review screen and month-end screen
 docs/           guide for CA firms
-tests/          60 tests, including end-to-end runs on a freshly generated corpus
+tests/          67 tests, including end-to-end runs on a freshly generated corpus
 scripts/        secret scanner and pre-commit hook
 ```
 
